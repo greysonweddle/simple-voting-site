@@ -318,7 +318,12 @@ function getMergedSidebarUsers() {
         const key = normalizeUserKey(user);
         if (rosterByKey.has(key)) {
             const existing = rosterByKey.get(key);
-            rosterByKey.set(key, { ...existing, ...user, status: 'online' });
+            rosterByKey.set(key, {
+                ...existing,
+                ...user,
+                displayName: existing.displayName || user.displayName || user.email,
+                status: 'online'
+            });
         } else {
             liveViewers.push({ ...user, role: 'viewer', status: 'online' });
         }

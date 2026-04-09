@@ -146,14 +146,15 @@ io.on('connection', (socket) => {
             voteApi.removeSocketFromUser(existingUser.userKey, socket.id);
         }
 
+        const role = voteApi.getUserRole(session.email);
         const user = {
             id: socket.id,
             email: session.email,
             microsoftId: session.microsoftId,
             userKey: session.userKey,
-            displayName: session.displayName,
+            displayName: voteApi.getDisplayNameForEmail(session.email, role),
             status: 'online',
-            role: voteApi.getUserRole(session.email),
+            role,
             canVote: voteApi.canUserVote(session.email)
         };
         connectedUsers.set(socket.id, user);

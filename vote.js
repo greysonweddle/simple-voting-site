@@ -86,6 +86,7 @@ function createVoteApi({
                 role: getUserRole(user.email),
                 canVote: canUserVote(user.email)
             };
+            updatedUser.displayName = getDisplayNameForEmail(updatedUser.email, updatedUser.role);
 
             connectedUsers.set(socketId, updatedUser);
 
@@ -95,7 +96,7 @@ function createVoteApi({
                     ...existing.user,
                     role: updatedUser.role,
                     canVote: updatedUser.canVote,
-                    displayName: user.displayName,
+                    displayName: updatedUser.displayName,
                     status: 'online'
                 };
             }
@@ -331,7 +332,7 @@ function createVoteApi({
             userKey: user.userKey,
             email: user.email,
             microsoftId: user.microsoftId,
-            displayName: user.displayName,
+            displayName: getDisplayNameForEmail(user.email, user.role),
             vote: voteValue,
             abstainReason: voteValue === 'Abstain' ? abstainReason : null
         });
@@ -341,12 +342,10 @@ function createVoteApi({
             previousVote: previousVoteRecord?.vote || null
         });
 
-        if (currentVote.duration === 0) {
-            if (haveAllConnectedVotingMembersVoted()) {
-                finalizeVote({ forceConnectedAbstain: false });
-            }
+        if (haveAllConnectedVotingMembersVoted()) {
+            finalizeVote({ forceConnectedAbstain: true });
         } else if (haveAllVotingMembersVoted()) {
-            finalizeVote({ forceConnectedAbstain: false });
+            finalizeVote({ forceConnectedAbstain: true });
         }
     }
 
@@ -375,8 +374,8 @@ function createVoteApi({
         connectedUsers.delete(socket.id);
         emitUsersUpdated();
 
-        if (getCurrentVote() && getCurrentVote().duration === 0 && haveAllConnectedVotingMembersVoted()) {
-            finalizeVote({ forceConnectedAbstain: false });
+        if (getCurrentVote() && haveAllConnectedVotingMembersVoted()) {
+            finalizeVote({ forceConnectedAbstain: true });
         }
     }
 
