@@ -1,0 +1,32 @@
+{
+    "VOTE_INITIATOR": "chair@example.com",
+    "VOTING_USERS": ["voter1@example.com", "voter2@example.com"],
+    "DISPLAY_NAME_BY_EMAIL": {
+        "chair@example.com": "Chair Name",
+        "voter1@example.com": "Voting Member One",
+        "voter2@example.com": "Voting Member Two"
+    },
+    "ABSTAIN_REASONS": [
+        "Conflict of interest",
+        "Insufficient information",
+        "Policy or procedural concern",
+        "Prefer not to disclose"
+    ],
+    "VOTE_DURATION": 20000,
+    "APP_BASE_PATH": "/voting",
+    "SOCKET_IO_PATH": "/socket.io",
+    "SERVER_PORT": 3024,
+    "ALLOWED_EMAIL_DOMAIN": "example.com",
+    "SESSION_TTL_MS": 28800000,
+    "SESSION_COOKIE_NAME": "svs_session",
+    "SESSION_COOKIE_PATH": "/voting",
+    "OAUTH_SCOPE": "User.Read",
+    "AUTHORIZE_ENDPOINT": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+    "OAUTH_STATE_COOKIE_NAME": "svs_oauth_state",
+    "OAUTH_STATE_TTL_MS": 600000,
+    "MICROSOFT_CLIENT_ID": "YOUR_CLIENT_ID",
+    "MICROSOFT_CLIENT_SECRET": "YOUR_CLIENT_SECRET",
+    "REDIRECT_URI": "https://your-domain.example.com/voting/auth/callback",
+    "TOKEN_ENDPOINT": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+    "GRAPH_ME_ENDPOINT": "https://graph.microsoft.com/v1.0/me?$select=id,displayName,mail,userPrincipalName"
+}

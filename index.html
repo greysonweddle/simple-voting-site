@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting System</title>
+    <base href="__APP_BASE_HREF__">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div
+        id="loadingScreen"
+        class="screen active"
+        style="align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"
+    >
+        <div class="login-container">
+            <h1>Voting System</h1>
+            <p>Checking your authentication status...</p>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen">
+        <div class="login-container">
+            <h1>Voting System</h1>
+            <p>Simple Voting Site powered by Microsoft OAuth</p>
+            <button id="loginBtn" class="btn btn-primary">Login with Microsoft</button>
+        </div>
+    </div>
+
+    <!-- Main Application Screen -->
+    <div id="mainScreen" class="screen">
+        <div id="connectionStatusBanner" class="connection-status-banner hidden"></div>
+        <div class="mobile-topbar">
+            <button id="sidebarToggleBtn" class="hamburger-btn" aria-label="Open users menu" aria-expanded="false">☰</button>
+            <span class="mobile-topbar-title">Voting Dashboard</span>
+        </div>
+        <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+        <div class="container">
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-header-row">
+                    <h2>Connected Users</h2>
+                        <button id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close users menu">✕</button>
+                    </div>
+                    <div id="chairTransferControls" class="chair-transfer-controls hidden">
+                        <p id="selectedUserLabel" class="selected-user-label">Select a user to transfer Chair</p>
+                        <button id="transferChairBtn" class="btn btn-primary" disabled>Transfer Chair</button>
+                        <div id="sidebarStatus" class="sidebar-status"></div>
+                    </div>
+                </div>
+                <div id="usersList" class="users-list">
+                    <!-- Users will be populated here -->
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="content-stack">
+                    <!-- Vote Control Panel (for chair only) -->
+                    <div id="voteControlPanel" class="panel hidden">
+                        <h2>Start a Vote</h2>
+                        <div class="form-group">
+                            <input
+                                type="text"
+                                id="voteQuestion"
+                                placeholder="Enter vote question..."
+                                maxlength="200"
+                            >
+                        </div>
+                        <button id="startVoteBtn" class="btn btn-primary">Start Vote</button>
+                    </div>
+
+                    <!-- Vote History (always shown once authenticated) -->
+                    <section id="historyShell" class="panel history-panel hidden">
+                        <h2>Voting History</h2>
+                        <p id="historyHint" class="history-hint">Votes and chair transfers appear here in real time.</p>
+                        <div id="voteHistoryList" class="history-list"></div>
+
+                        <!-- Active vote overlays history while in progress -->
+                        <div id="activeVoteOverlay" class="active-vote-overlay hidden">
+                            <h2 id="voteQuestionDisplay"></h2>
+                            <div class="vote-timer">
+                                <p>Time remaining: <span id="timeRemaining">30</span>s</p>
+                                <div class="progress-bar">
+                                    <div id="progressFill" class="progress-fill"></div>
+                                </div>
+                            </div>
+
+                            <div id="votingButtons" class="voting-buttons hidden">
+                                <button class="btn btn-vote" data-vote="Yes">Yes</button>
+                                <button class="btn btn-vote" data-vote="No">No</button>
+                                <button class="btn btn-vote" data-vote="Abstain">Abstain</button>
+                            </div>
+
+                            <div id="abstainReasonPanel" class="abstain-reason-panel hidden">
+                                <label for="abstainReasonSelect" class="abstain-reason-label">Select abstention reason</label>
+                                <select id="abstainReasonSelect" class="abstain-reason-select"></select>
+                                <button id="submitAbstainBtn" class="btn btn-primary">Submit Abstain Vote</button>
+                            </div>
+
+                            <button id="endVoteEarlyBtn" class="btn btn-secondary hidden">End Vote Now</button>
+
+                            <div id="voteStatus" class="vote-status"></div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="socket.io/socket.io.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
