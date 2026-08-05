@@ -2,8 +2,7 @@
 A single-page site that provides voting functionality, controlled through Microsoft OAuth & written in Node.js
 
 # Background
-This site with the assistance of [GPT 5.3 Codex](https://openai.com/index/introducing-gpt-5-3-codex/) with the intent of using it during Student Government business meetings for an easier way of recording every representative's vote in a matter of seconds. Inspired by complaints of the tediousness of roll-call voting and concerns over the independence of voting through a show of hands, the site provides a straightforward way to allow for synchronous roll-call voting, trivially tracked by the site.
-
+This site was made with the assistance of [GPT 5.3 Codex](https://openai.com/index/introducing-gpt-5-3-codex/) with the intent of using it during Student Government business meetings for an easier way of recording every representative's vote in a matter of seconds. Inspired by complaints of the tediousness of roll-call voting and concerns over the independence of voting through a show of hands, the site provides a straightforward way to allow for synchronous roll-call voting, trivially tracked by the site.
 
 The site is login-protected by Microsoft OAuth such that only specific users are able to access the page (for my usecase, filtered by school email domain) and uses [Socket.IO](https://socket.io) for real-time communication. Users fall into one of three categories: chair of the meeting (authority to call for votes), voting representive (able to participate in ongoing votes), or viewers (able to view vote status/history). These designations all occur within the JSON configuration file. With just a few adjustments, this site can easily be adapted by any organization using Microsoft for tracking votes in any situation.
 
